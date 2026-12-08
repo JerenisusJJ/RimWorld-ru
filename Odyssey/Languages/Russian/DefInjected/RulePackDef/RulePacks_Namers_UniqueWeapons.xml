@@ -1,4 +1,10 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2ClauZ: перекрытие официального пака NamerUniqueWeapon (модуль Odyssey).
+     Тексты правил — официальные; меняется только перечисленное здесь:
+     - разделены склеенные строки: weapon_adjective(p=2)->[trait_adjective]
+     - порядок веса исправлен у 5 строк (key(p=N)_род -> key_род(p=N))
+     Проверено в игре 08.12.2026: имена собираются по-русски, ошибок решателя нет.
+-->
 <LanguageData>
   <NamerUniqueWeapon.rulePack.rulesStrings>
     <li>r_weapon_name(p=2)-&gt;[weapon_adjective_mas] [weapon_noun_mas]</li>
@@ -22,17 +28,18 @@
     <li>r_weapon_name(p=0.3)-&gt;[badass_concept_mas] [ANYPAWN_nameIndef_gen]</li>
     <li>r_weapon_name(p=0.3)-&gt;[badass_concept_fem] [ANYPAWN_nameIndef_gen]</li>
     <li>r_weapon_name(p=0.3)-&gt;[badass_concept_neu] [ANYPAWN_nameIndef_gen]</li>
-    <li>weapon_noun(p=2)_mas-&gt;[weapon_type_mas]</li>
-    <li>weapon_noun(p=2)_fem-&gt;[weapon_type_fem]</li>
-    <li>weapon_noun(p=2)_neu-&gt;[weapon_type_neu]</li>
+    <li>weapon_noun_mas(p=2)-&gt;[weapon_type_mas]</li>
+    <li>weapon_noun_fem(p=2)-&gt;[weapon_type_fem]</li>
+    <li>weapon_noun_neu(p=2)-&gt;[weapon_type_neu]</li>
     <li>weapon_noun_mas-&gt;[badass_noun_mas]</li>
     <li>weapon_noun_fem-&gt;[badass_noun_fem]</li>
     <li>weapon_noun_mas-&gt;[badass_concept_mas]</li>
     <li>weapon_noun_fem-&gt;[badass_concept_fem]</li>
     <li>weapon_noun_neu-&gt;[badass_concept_neu]</li>
-    <li>weapon_adjective(p=2)-&gt;[trait_adjective]weapon_adjective(p=2)_mas-&gt;[trait_adjective_mas]</li>
-    <li>weapon_adjective(p=2)_fem-&gt;[trait_adjective_fem]</li>
-    <li>weapon_adjective(p=2)_neu-&gt;[trait_adjective_neu]</li>
+    <li>weapon_adjective(p=2)-&gt;[trait_adjective]</li>
+    <li>weapon_adjective_mas(p=2)-&gt;[trait_adjective_mas]</li>
+    <li>weapon_adjective_fem(p=2)-&gt;[trait_adjective_fem]</li>
+    <li>weapon_adjective_neu(p=2)-&gt;[trait_adjective_neu]</li>
     <li>weapon_adjective_mas-&gt;[badass_adjective_mas]</li>
     <li>weapon_adjective_fem-&gt;[badass_adjective_fem]</li>
     <li>weapon_adjective_neu-&gt;[badass_adjective_neu]</li>

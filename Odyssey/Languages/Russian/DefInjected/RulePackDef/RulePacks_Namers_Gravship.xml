@@ -1,4 +1,11 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2ClauZ: перекрытие официального пака NamerGravship (модуль Odyssey).
+     Тексты правил — официальные; меняется только перечисленное здесь:
+     - исправлена строка: [ship_word_neu]
+     - исправлена строка: narrative_name->[AdjectiveLarge_fem] [thing_badass_fem]
+     - порядок веса исправлен у 5 строк (key(p=N)_род -> key_род(p=N))
+     Проверено в игре 08.12.2026: имена собираются по-русски, ошибок решателя нет.
+-->
 <LanguageData>
   <NamerGravship.rulePack.rulesStrings>
     <li>r_name(p=2)-&gt;[narrative_name]</li>
@@ -74,7 +81,7 @@
     <li>storyname(p=2)-&gt;[BodyPart] [subject_gen]</li>
     <li>storyname-&gt;[Gore] [subject_gen]</li>
     <li>subject(p=5)-&gt;[NamePerson]</li>
-    <li>subject(p=5)_gen-&gt;[NamePerson_gen]</li>
+    <li>subject_gen(p=5)-&gt;[NamePerson_gen]</li>
     <li>subject-&gt;[Animal]</li>
     <li>subject_gen-&gt;[Animal_gen]</li>
     <li>subject-&gt;[WordTribal]</li>
@@ -118,16 +125,16 @@
     <li>bird_mas-&gt;ястреб</li>
     <li>bird_fem-&gt;пустельга</li>
     <li>bird_mas-&gt;гриф</li>
-    <li>flying_adjective(p=2)_mas-&gt;летающий</li>
-    <li>flying_adjective(p=2)_fem-&gt;летающая</li>
+    <li>flying_adjective_mas(p=2)-&gt;летающий</li>
+    <li>flying_adjective_fem(p=2)-&gt;летающая</li>
     <li>flying_adjective_mas-&gt;парящий</li>
     <li>flying_adjective_fem-&gt;парящая</li>
     <li>flying_adjective_mas-&gt;реющий</li>
     <li>flying_adjective_fem-&gt;реющая</li>
     <li>flying_adjective_mas-&gt;крылатый</li>
     <li>flying_adjective_fem-&gt;крылатая</li>
-    <li>ship_word(p=5)_mas-&gt;корабль</li>
-    <li>ship_word(p=5)_mas-&gt;гравикорабль</li>
+    <li>ship_word_mas(p=5)-&gt;корабль</li>
+    <li>ship_word_mas(p=5)-&gt;гравикорабль</li>
     <li>ship_word(p=2)-&gt;[AdjectiveNatural_mas] корабль</li>
     <li>ship_word_mas-&gt;военный корабль</li>
     <li>ship_word_mas-&gt;фрегат</li>

@@ -9,6 +9,10 @@
             установленных модов и ванили игры;
     --stage <папка stage/ClauZ_RU_ModsPack>
         (г) сверяет stage-копии с файлами репозитория побайтово.
+Всегда:
+    (д) каждая строка правил имён (DefInjected/RulePackDef) проходит регулярку игры Rule_String;
+        менять текст правил под свой синтаксис нельзя — битая строка превращается в правило
+        без ключа и роняет сборку названий при генерации мира.
 Без параметров пункты (в)/(г) помечаются SKIP (проверка не зависит от машины).
 Код выхода: 1 — есть провалы (FAIL), 0 — иначе.
 """
@@ -222,6 +226,51 @@ def check_stage(stage):
           (n, ("; отличия: " + "; ".join(bad[:5])) if bad else ""))
 
 
+# Регулярка игры Verse.Grammar.Rule_String (сборка 1.7.5028): ключевое слово, необязательный список
+# параметров СРАЗУ за ним, необязательные пробелы, стрелка, вывод. Пустой вывод допустим (так в официальном
+# переводе делают «необязательные» части: maybeInsult(p=3)->). Не проходят, например,
+# terrain_word(p=2)_mas->… (суффикс после параметров) и r_name-(p=0.4)>… (нет стрелки).
+RULE_RE = re.compile(r"""^
+(?P<keyword>[a-zA-Z0-9_/]+)
+(?:
+  \(
+  (?:
+    [ ]*
+    (?P<paramname>[a-zA-Z0-9_/]+)
+    (?P<paramoperator>==|=|!=|>=|<=|>|<|\[less_than\]|\[greater_than\])
+    (?P<paramvalue>[^\,\)]*)
+    ,?
+  )*
+ \)?
+)?
+[ ]*
+->(?P<output>.*)
+$""", re.VERBOSE | re.DOTALL)
+
+
+def check_rule_syntax():
+    """(д) Каждая строка правил (*rulePack.rulesStrings) в наших файлах проходит регулярку игры."""
+    bad, total = [], 0
+    for p in walk_files(REPO):
+        rel = os.path.relpath(p, REPO).replace(os.sep, "/").casefold()
+        if not p.lower().endswith(".xml") or "/definjected/rulepackdef/" not in rel:
+            continue
+        try:
+            root = ET.parse(p).getroot()
+        except Exception:
+            continue
+        for el in root:
+            if not el.tag.endswith(".rulePack.rulesStrings"):
+                continue
+            for li in el.iter("li"):
+                total += 1
+                raw = (li.text or "").strip()
+                if not RULE_RE.match(raw):
+                    bad.append("%s: %s" % (os.path.relpath(p, REPO), raw[:80]))
+    check("д", not bad, "строки правил проходят регулярку Rule_String: %d/%d%s" % (
+        total - len(bad), total, ("; битые: " + "; ".join(bad[:5])) if bad else ""))
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description="Самопроверка репозитория перевода 2ClauZ")
@@ -233,6 +282,7 @@ def main():
     print("Самопроверка репозитория: %s" % REPO)
     parse_all_xml("а", MODSPACK)          # (а) все XML в ModsPack парсятся
     check_cond_folders()                   # (б) условные папки из LoadFolders.xml
+    check_rule_syntax()                    # (д) строки правил имён проходят регулярку игры
     check_defnames(args.game, args.workshop)  # (в) defName против дефов модов
     check_stage(args.stage)                # (г) stage-копии == репо
 
