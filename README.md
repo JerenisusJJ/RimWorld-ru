@@ -36,3 +36,5 @@
 ## Версия
 
 Смотрите `version.txt`.
+
+Самопроверка: `python -X utf8 selftest.py` из корня репозитория (XML и условные папки; с `--game <RimWorld> --workshop <.../content/294100>` — сверка defName с дефами модов, с `--stage <stage/ClauZ_RU_ModsPack>` — сверка stage-копий; код выхода 1 при провале).
